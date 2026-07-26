@@ -54,7 +54,9 @@ class GraylogSettings(BaseSettings):
 
     def auth_headers(self) -> dict[str, str]:
         if secret := self._token_value():
-            raw_credentials = f"{secret}:{secret}"
+            # Graylog API token auth: username is the token, password is the
+            # literal string "token" (not the token value repeated).
+            raw_credentials = f"{secret}:token"
         else:
             username, password = self._basic_credentials() or ("", "")
             raw_credentials = f"{username}:{password}"
